@@ -143,6 +143,7 @@ h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.125rem); }
 
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s-7); align-items: center; }
 .about p { margin-top: var(--s-4); max-width: 60ch; }
+.about .title { margin-top: var(--s-6); scroll-margin-top: var(--s-5); }
 .about .mark { width: 192px; height: 192px; image-rendering: pixelated; border: 2px solid var(--line); justify-self: end; }
 
 .foot { display: grid; gap: var(--s-2); padding-block: var(--s-6) var(--s-7); border-top: 2px solid var(--line);
@@ -163,6 +164,10 @@ h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.125rem); }
   .grid, .two, .reel { grid-template-columns: minmax(0, 1fr); }
   .row { grid-template-columns: minmax(0, 1fr); }
   .nav { gap: 0 var(--s-4); }
+  /* six entries do not fit one line on a phone: two even rows of three instead of one word left over */
+  nav.long { width: 100%; }
+  nav.long .nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  nav.long .nav a { padding: 12px 0; }
   .play { padding: 10px; }  /* the sign alone on a small picture; the words stay for screen readers */
   .play > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .intro { padding-block: var(--s-6) var(--s-7); gap: var(--s-6); }
