@@ -100,6 +100,9 @@ h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.125rem); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); }
 .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
 .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-5); align-items: start; }
+/* one pack alone in its group: the row takes the whole width */
+.wide { grid-column: 1 / -1; align-items: center; }
+.wide p { max-width: 60ch; }
 .cover { width: 100%; border: 2px solid var(--line); background: var(--panel); }
 .card .title { margin-top: var(--s-4); }
 .card p, .row p { margin-top: var(--s-2); color: var(--muted); font-size: 1rem; line-height: 1.55; }
@@ -157,6 +160,8 @@ h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.125rem); }
   .about .mark { justify-self: start; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rows, .steps { grid-template-columns: minmax(0, 1fr); }
+  .play { padding: 10px; }  /* the sign alone on a small picture; the words stay for screen readers */
+  .play > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 @media (max-width: 560px) {
   .wrap { width: min(100% - 2 * var(--s-4), var(--wrap)); }
@@ -168,8 +173,6 @@ h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.125rem); }
   nav.long { width: 100%; }
   nav.long .nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
   nav.long .nav a { padding: 12px 0; }
-  .play { padding: 10px; }  /* the sign alone on a small picture; the words stay for screen readers */
-  .play > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .intro { padding-block: var(--s-6) var(--s-7); gap: var(--s-6); }
 }
 @media (prefers-reduced-motion: no-preference) {
