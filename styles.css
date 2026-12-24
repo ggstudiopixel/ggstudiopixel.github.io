@@ -66,10 +66,12 @@ h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.125rem); }
 
 .masthead { border: 2px solid var(--line); background: var(--plate); }
 .masthead img { width: 100%; }
+.masthead img + img { border-bottom: 5px solid var(--plate); }
 
 .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s-7); align-items: start;
   padding-block: var(--s-7) var(--s-8); }
 .lead { margin-top: var(--s-5); max-width: 60ch; font-size: 1.1875rem; }
+.lead + .lead { margin-top: var(--s-4); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); margin-top: var(--s-6); }
 .actions a:not(.btn) { display: inline-block; padding: 9px 0; }
 .btn { display: inline-block; padding: 15px 20px; background: var(--copper); color: var(--on-copper); text-decoration: none;
@@ -125,6 +127,9 @@ h2 { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.125rem); }
 /* Animations: a still first; the visitor opens it to play and closes it to stop. No script. */
 .reel { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 14fr); gap: var(--s-5); align-items: start; }
 .reel figure:first-child { grid-row: span 2; }
+.even { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-7); }
+.even figure:first-child { grid-row: auto; }
+.even .motion img { aspect-ratio: 16 / 9; object-fit: cover; }
 .motion { position: relative; border: 2px solid var(--line); background: var(--panel); }
 .motion summary { position: relative; display: block; list-style: none; cursor: pointer; }
 .motion summary::-webkit-details-marker { display: none; }
